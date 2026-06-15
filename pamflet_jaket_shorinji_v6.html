@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0d">
+<title>Open PO Jaket Shorinji Kempo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 (logo IG dan TikTok dari internet) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .pamflet {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    background: #0d0d0d;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, #1a0000 0%, #0d0d0d 40%, #000 100%);
+    padding: 40px 32px 24px;
+    text-align: center;
+    border-bottom: 2px solid #8B0000;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(180,0,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .kanji-bg {
+    position: absolute;
+    top: -10px; right: -20px;
+    font-family: 'Noto Sans JP', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    letter-spacing: -10px;
+    user-select: none;
+  }
+
+  .badge-po {
+    display: inline-block;
+    background: #8B0000;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 56px;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(200,0,0,0.4);
+    margin-bottom: 4px;
+  }
+
+  .hero-sub {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #cc0000;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+  }
+
+  .hero-kanji {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* Jacket visual placeholder */
+  .jacket-showcase {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 16px;
+  }
+
+  .jacket-img {
+    width: 280px;
+    height: 220px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-radius: 8px;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jacket-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .jacket-label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── MATERIAL BADGE ── */
+  .material-strip {
+    background: #111;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #999;
+    letter-spacing: 2px;
+  }
+
+  .material-strip strong {
+    color: #e0c080;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .dot { color: #444; }
+
+  /* ── PRICE SECTION ── */
+  .price-section {
+    padding: 32px 32px 24px;
+  }
+
+  .price-main {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .price-original {
+    font-size: 14px;
+    color: #666;
+    text-decoration: line-through;
+    letter-spacing: 1px;
+  }
+
+  .price-big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 72px;
+    color: #fff;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .price-big span {
+    font-size: 32px;
+    vertical-align: super;
+    color: #aaa;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* ── VOUCHER CARDS ── */
+  .voucher-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .voucher-card {
+    border-radius: 10px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .voucher-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+
+  .voucher-dojo {
+    background: linear-gradient(135deg, #1a0a00, #2a1500);
+    border: 1px solid #8B4500;
+  }
+
+  .voucher-dojo::before { background: #ff6600; }
+
+  .voucher-umum {
+    background: linear-gradient(135deg, #00111a, #001828);
+    border: 1px solid #004080;
+  }
+
+  .voucher-umum::before { background: #0088ff; }
+
+  .voucher-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .badge-dojo { background: #8B4500; color: #ffcc88; }
+  .badge-umum { background: #004080; color: #88ccff; }
+
+  .voucher-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ddd;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .voucher-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-dojo { color: #ffaa44; }
+  .price-umum { color: #44aaff; }
+
+  .voucher-discount {
+    font-size: 10px;
+    color: #777;
+    margin-bottom: 12px;
+  }
+
+  .voucher-discount strong { color: #aaa; }
+
+  .syarat-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 6px;
+  }
+
+  .syarat-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .syarat-list li {
+    font-size: 10px;
+    color: #888;
+    line-height: 1.5;
+    padding-left: 10px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .syarat-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: #555;
+  }
+
+  /* ── PO TIMELINE ── */
+  .po-strip {
+    background: #0f0f0f;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  .po-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .po-row:last-child { margin-bottom: 0; }
+
+  .po-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .po-icon-red { background: rgba(139,0,0,0.3); }
+  .po-icon-amber { background: rgba(180,120,0,0.3); }
+  .po-icon-blue { background: rgba(0,80,180,0.3); }
+
+  .po-info { flex: 1; }
+  .po-label { font-size: 10px; color: #555; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+  .po-value { font-size: 13px; color: #ccc; font-weight: 600; }
+  .po-value .highlight { color: #ff4444; }
+  .po-value .highlight-blue { color: #44aaff; }
+
+  /* ── FREE GIFT ── */
+  .gift-section {
+    background: linear-gradient(135deg, #111 0%, #0a1a0a 100%);
+    border: 1px solid #1a3a1a;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .gift-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #3a7a3a;
+    margin-bottom: 6px;
+  }
+
+  .gift-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: #66ff66;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .gift-items {
+    display: flex;
+    gap: 12px;
+  }
+
+  .gift-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .gift-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(100,255,100,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* ── SIZE CHART ── */
+  .size-section {
+    padding: 0 0 28px;
+  }
+
+  .section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  .size-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .size-table th {
+    background: #1a1a1a;
+    color: #888;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  .size-table th:first-child { text-align: left; }
+
+  .size-table td {
+    padding: 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid #1a1a1a;
+    color: #ccc;
+  }
+
+  .size-table td:first-child { text-align: left; color: #888; font-size: 11px; }
+
+  .size-table tr:hover td { background: #151515; }
+
+  /* ── SOCIAL & ORDER ── */
+  .bottom-section {
+    padding: 24px 32px 32px;
+    background: #080808;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .contact-card {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .contact-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .avatar-green { background: rgba(0,200,100,0.15); color: #00c864; }
+  .avatar-blue { background: rgba(0,100,200,0.15); color: #0064c8; }
+
+  .contact-name { font-size: 13px; font-weight: 600; color: #ddd; }
+  .contact-num { font-size: 11px; color: #666; margin-top: 2px; }
+
+  .social-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .social-pill {
+    flex: 1;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .social-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .ig-icon { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; }
+  .tt-icon { background: #000; color: #fff; border: 1px solid #333; font-size: 16px; }
+
+  .social-info { }
+  .social-platform { font-size: 9px; color: #555; letter-spacing: 2px; text-transform: uppercase; }
+  .social-handle { font-size: 12px; color: #bbb; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .footer-logo {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+  }
+
+  .footer-logo span { color: #8B0000; }
+
+  .footer-tagline {
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    margin: 0 32px 28px;
+  }
+
+  .urgent-notice {
+    background: rgba(139,0,0,0.15);
+    border: 1px solid rgba(139,0,0,0.4);
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: #ff9999;
+  }
+
+  .urgent-notice strong {
+    color: #ff4444;
+    font-size: 13px;
+  }
+  /* ── RESPONSIVE MOBILE ── */
+  @media (max-width: 480px) {
+    .hero { padding: 28px 16px 18px; }
+    .hero-title { font-size: 38px; }
+    .hero-sub { font-size: 13px; letter-spacing: 4px; }
+    .hero-kanji { font-size: 18px; letter-spacing: 6px; }
+
+    .price-section { padding: 20px 16px 16px; }
+    .price-big { font-size: 52px; }
+
+    .voucher-grid { grid-template-columns: 1fr; gap: 12px; }
+    .voucher-card { padding: 16px 14px; }
+    .voucher-price { font-size: 30px; }
+
+    .po-strip { padding: 12px 14px; }
+
+    .gift-section { flex-direction: column; text-align: center; padding: 16px; gap: 10px; }
+    .gift-items { justify-content: center; }
+
+    .size-section { padding: 0; }
+    .size-table { font-size: 11px; }
+    .size-table th, .size-table td { padding: 6px 8px; }
+
+    .bottom-section { padding: 16px 16px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 10px; }
+    .social-row { flex-direction: column; gap: 8px; }
+    .social-pill { width: 100%; }
+
+    .divider { margin: 0 16px 20px; }
+    .section-title { font-size: 9px; }
+
+    .material-strip { font-size: 10px; gap: 5px; padding: 8px 12px; flex-wrap: wrap; justify-content: center; }
+
+    .urgent-notice { font-size: 11px; padding: 8px 12px; }
+
+    /* Bigger tap targets for mobile */
+    .contact-card { padding: 14px 12px; min-height: 60px; }
+    .social-pill { padding: 12px; }
+    a { -webkit-tap-highlight-color: transparent; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-title { font-size: 32px; }
+    .price-big { font-size: 44px; }
+    .voucher-price { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="pamflet">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="kanji-bg">少林寺<br>拳法</div>
+    <div class="badge-po">🔥 Open Pre-Order Now</div>
+    <div class="hero-title">JAKET RESMI</div>
+    <div class="hero-sub">少林寺拳法 · Shorinji Kempo</div>
+    <div class="hero-kanji">少 林 寺 拳 法</div>
+
+    <div class="jacket-showcase">
+      <div class="jacket-img">
+        <img src="Jacket Mockup.png" alt="Jacket Mockup">
+        <div class="jacket-label">FRONT &amp; BACK VIEW</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MATERIAL ── -->
+  <div class="material-strip">
+    <span>⚡</span>
+    <strong>DIADORA PREMIUM</strong>
+    <span class="dot">·</span>
+    <span>FULL PRINTING</span>
+    <span class="dot">·</span>
+    <span>FULLPRINTING JERSEY</span>
+  </div>
+
+  <!-- ── PRICING ── -->
+  <div class="price-section">
+    <div class="price-main">
+      <div class="price-original" style="font-size:15px; color:#888; text-decoration:line-through; letter-spacing:1px;">Rp 190.000</div>
+      <div class="price-big"><span>Rp</span>185.000</div>
+      <div class="price-note">Harga Pre-Order · Gunakan voucher untuk diskon tambahan</div>
+    </div>
+
+    <!-- VOUCHER CARDS -->
+    <div class="voucher-grid">
+
+      <!-- Voucher Dojo -->
+      <div class="voucher-card voucher-dojo">
+        <div class="voucher-badge badge-dojo">🥋 Khusus Dojo</div>
+        <div class="voucher-name">Voucher Member<br>Dojo Banguntapan</div>
+        <div class="voucher-price price-dojo">Rp 170K</div>
+        <div class="voucher-discount">Hemat <strong>Rp 20.000</strong> dari harga normal</div>
+        <div class="syarat-title">Syarat &amp; Ketentuan</div>
+        <ul class="syarat-list">
+          <li>Anggota Dojo Banguntapan Bantul</li>
+          <li>Promosikan poster di media sosial</li>
+          <li>Tag akun medsos Dojo Banguntapan</li>
+          <li>Follow Instagram &amp; TikTok Dojo</li>
+        </ul>
+      </div>
+
+      <!-- Voucher Umum -->
+      <div class="voucher-card voucher-umum">
+        <div class="voucher-badge badge-umum">🌐 Voucher Umum</div>
+        <div class="voucher-name">Diskon 7%<br>Pemesanan Pertama</div>
+        <div class="voucher-price price-umum">Rp 176K</div>
+        <div class="voucher-discount">Diskon 7% dari <strong>Rp 190.000</strong> = hemat Rp 14.000</div>
+        <div class="syarat-title">Syarat &amp; Ketentuan</div>
+        <ul class="syarat-list">
+          <li>Khusus 10 pemesan pertama</li>
+          <li>Promosikan poster di media sosial</li>
+          <li>Tag akun medsos Dojo Banguntapan</li>
+          <li>Follow IG &amp; TikTok Dojo Banguntapan</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Urgent Notice -->
+    <div class="urgent-notice">
+      ⏰ Voucher Umum 7% hanya untuk <strong>10 pemesan pertama</strong> — Jangan sampai ketinggalan!
+    </div>
+
+    <!-- PO Timeline -->
+    <div class="po-strip">
+      <div class="po-row">
+        <div class="po-icon po-icon-red">🗓</div>
+        <div class="po-info">
+          <div class="po-label">Periode Open PO</div>
+          <div class="po-value"><span class="highlight">15 Juni 2026</span> — 30 Juni 2026</div>
+        </div>
+      </div>
+      <div class="po-row">
+        <div class="po-icon po-icon-amber">📦</div>
+        <div class="po-info">
+          <div class="po-label">Estimasi Produksi</div>
+          <div class="po-value">15 – 20 Hari Kerja</div>
+        </div>
+      </div>
+      <div class="po-row">
+        <div class="po-icon po-icon-blue">💳</div>
+        <div class="po-info">
+          <div class="po-label">Voucher Umum Berakhir</div>
+          <div class="po-value"><span class="highlight-blue">10 pemesan pertama</span> saja</div>
+        </div>
+      </div>
+      <div class="po-row">
+        <div class="po-icon po-icon-amber">💰</div>
+        <div class="po-info">
+          <div class="po-label">Pembayaran</div>
+          <div class="po-value">DP <span class="highlight">Rp 75.000</span> atau Lunas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FREE GIFT -->
+    <div class="gift-section">
+      <div style="flex:1">
+        <div class="gift-label">🎁 Bonus Setiap Pemesanan</div>
+        <div class="gift-title">FREE GIFT!</div>
+        <div class="gift-items">
+          <div class="gift-item">
+            <div class="gift-icon">🏷</div>
+            <span>Stiker Eksklusif</span>
+          </div>
+          <div class="gift-item">
+            <div class="gift-icon">🔑</div>
+            <span>Gantungan Kunci</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; flex-shrink:0">
+        <div style="font-size:48px; line-height:1;">🎁</div>
+        <div style="font-size:10px; color:#3a7a3a; margin-top:4px; letter-spacing:1px;">GRATIS!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── SIZE CHART ── -->
+  <div style="padding: 0 32px;" class="size-section">
+    <div class="section-title">Ukuran</div>
+
+    <!-- Tabel Dewasa -->
+    <div style="margin-bottom:6px;font-size:11px;font-weight:700;color:#aaa;letter-spacing:2px;text-transform:uppercase;">👕 Dewasa</div>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Ukuran</th>
+          <th>M</th>
+          <th>L</th>
+          <th>XL</th>
+          <th>XXL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lebar Dada (cm)</td><td>52</td><td>55</td><td>59</td><td>61</td></tr>
+        <tr><td>Panjang Badan (cm)</td><td>70</td><td>72</td><td>75</td><td>77</td></tr>
+        <tr><td>Panjang Lengan (cm)</td><td>59</td><td>61</td><td>66</td><td>68</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Tabel Anak -->
+    <div style="margin-top:20px;margin-bottom:6px;font-size:11px;font-weight:700;color:#aaa;letter-spacing:2px;text-transform:uppercase;">👦 Anak</div>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Ukuran</th>
+          <th>S</th>
+          <th>M</th>
+          <th>L</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lebar Dada (cm)</td><td>41</td><td>45</td><td>49</td></tr>
+        <tr><td>Panjang Badan (cm)</td><td>53</td><td>56</td><td>59</td></tr>
+        <tr><td>Panjang Lengan (cm)</td><td>42</td><td>44</td><td>46</td></tr>
+      </tbody>
+    </table>
+    <!-- Catatan ukuran anak -->
+    <div style="margin-top:10px;background:rgba(255,170,0,0.08);border:1px solid rgba(255,170,0,0.25);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">🏷️</span>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#ffcc44;letter-spacing:1px;">CATATAN UKURAN ANAK</div>
+        <div style="font-size:11px;color:#aaa;margin-top:2px;">Pemesanan ukuran anak mendapat potongan harga tambahan <span style="color:#ffcc44;font-weight:700;">Rp 10.000</span> dari harga yang berlaku.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top:28px;"></div>
+
+  <!-- ── BOTTOM: SOCIAL & CONTACT ── -->
+  <div class="bottom-section">
+
+    <!-- TOMBOL ORDER -->
+    <a href="https://forms.gle/aLdjbpr5ZThS7yPC8" target="_blank" style="text-decoration:none;display:block;margin-bottom:28px;">
+      <div style="background:linear-gradient(135deg,#8B0000,#cc0000);border-radius:10px;padding:18px 24px;text-align:center;cursor:pointer;transition:opacity 0.2s;box-shadow:0 4px 24px rgba(139,0,0,0.4);"
+           onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:6px;">Klik untuk memesan sekarang</div>
+        <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:2px;">📋 FORMULIR PEMESANAN</div>
+        <div style="font-size:11px;color:rgba(255,220,180,0.8);margin-top:4px;">forms.gle/aLdjbpr5ZThS7yPC8 ↗</div>
+      </div>
+    </a>
+
+    <div class="section-title">Hubungi Kami via WhatsApp</div>
+
+    <div class="contact-grid">
+      <a href="https://wa.me/628132200278" target="_blank" style="text-decoration:none;">
+        <div class="contact-card" style="cursor:pointer;border-color:#1e1e1e;transition:border-color 0.2s;"
+             onmouseover="this.style.borderColor='#25d366'" onmouseout="this.style.borderColor='#1e1e1e'">
+          <div class="contact-avatar avatar-green">A</div>
+          <div>
+            <div class="contact-name">AZZA</div>
+            <div class="contact-num">+62 813-2200-278</div>
+            <div style="font-size:10px;color:#25d366;margin-top:2px;">WhatsApp ↗</div>
+          </div>
+        </div>
+      </a>
+      <a href="https://wa.me/6282134920975" target="_blank" style="text-decoration:none;">
+        <div class="contact-card" style="cursor:pointer;border-color:#1e1e1e;transition:border-color 0.2s;"
+             onmouseover="this.style.borderColor='#25d366'" onmouseout="this.style.borderColor='#1e1e1e'">
+          <div class="contact-avatar avatar-blue">AL</div>
+          <div>
+            <div class="contact-name">AL</div>
+            <div class="contact-num">+62 821-3492-0975</div>
+            <div style="font-size:10px;color:#25d366;margin-top:2px;">WhatsApp ↗</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-title">Media Sosial</div>
+
+    <div class="social-row">
+      <a href="https://www.instagram.com/dojobanguntapan.bantul?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="text-decoration:none;flex:1;">
+        <div class="social-pill" style="cursor:pointer;" onmouseover="this.style.borderColor='#c13584'" onmouseout="this.style.borderColor='#2a2a2a'">
+          <div class="social-icon ig-icon">
+            <i class="fab fa-instagram"></i>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">Instagram</div>
+            <div class="social-handle">@dojobanguntapan.bantul</div>
+          </div>
+          <div style="margin-left:auto;color:#555;font-size:16px;">↗</div>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@dojo.banguntapan?is_from_webapp=1&sender_device=pc" target="_blank" style="text-decoration:none;flex:1;">
+        <div class="social-pill" style="cursor:pointer;" onmouseover="this.style.borderColor='#00f2ea'" onmouseout="this.style.borderColor='#2a2a2a'">
+          <div class="social-icon tt-icon">
+            <i class="fab fa-tiktok"></i>
+          </div>
+          <div class="social-info">
+            <div class="social-platform">TikTok</div>
+            <div class="social-handle">@dojo.banguntapan</div>
+          </div>
+          <div style="margin-left:auto;color:#555;font-size:16px;">↗</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-logo">DOJO <span>BANGUNTAPAN</span></div>
+      <div class="footer-tagline">少林寺拳法 · Shorinji Kempo · Bantul, Yogyakarta</div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1a1a1a;">
+        <div style="font-size:10px;color:#555;letter-spacing:1px;margin-bottom:4px;">
+          Bahan: <span style="color:#e0c080;font-weight:600;">Diadora Premium · Full Printing</span>
+        </div>
+        <div style="font-size:10px;color:#555;letter-spacing:1px;margin-bottom:2px;">
+          Open PO: <span style="color:#ff6666;font-weight:600;">15 – 30 Juni 2026</span>
+        </div>
+        <div style="font-size:10px;color:#555;letter-spacing:1px;margin-bottom:2px;">
+          Voucher Umum 7%: <span style="color:#44aaff;font-weight:600;">khusus 10 pemesan pertama</span>
+        </div>
+        <div style="font-size:10px;color:#555;letter-spacing:1px;">
+          Pembayaran: <span style="color:#e0c080;font-weight:600;">DP Rp 75.000 / Lunas</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
